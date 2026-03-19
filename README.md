@@ -85,12 +85,11 @@ esp32 board
 R411A01 mini 3.3V Auto RS485 to TTL232 Converter Board or similar.
 
 # WIRING:
-See the schema for connecting all devices and the inverters. Please note that termination is mandatory on last inverter of the bus. (no termination on R411A01's side).
+See the schema below for connecting all devices and the inverters. Please note that termination resistor is mandatory on last inverter of the bus to guarantee correct RS‑485 line impedance and stable signal integrity (right side of the schema) . (no termination on R411A01's side).
 
 <img  alt="Wiring Schema" src="/doc/comlynx TCP gateway wiring schema.png">
 
-By using RJ45 connectors on inverter's side, color code may vary, I respected the danfoss's color code ou schema by in my case, orange and white/orange were ground and green and white/green were datas.
-Important is to cross the data wire between inverters and R411A01.
+When using RJ45 connectors on the inverter interface, the pinout may vary depending on the manufacturer. I applied Danfoss’s recommended wiring scheme; in this configuration, the orange and white/orange pairs were assigned to ground, while the green and white/green pairs carried the data signals. It is essential to cross the data lines between the inverters and the R411A01 module to ensure proper communication.
 
 Pay attention to use a 3.3V R411A01, it exists in both 3.3V and 5V. If using a 5V, schema should be modified to use the 5V pin of the ESP32.
 
